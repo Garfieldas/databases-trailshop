@@ -280,14 +280,14 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Postgres interally handles everyting as roles and the main difference between these 2 accounts is that they both create roles but CREATE user also assigns login permission to that role.
 
 2. **What does `GRANT USAGE ON SCHEMA` do, and why is it needed before granting table-level privileges?**
 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Default privileges are the rules that are set by role for accesing new objects created in a future by it.
 
 3. **What are default privileges and when would you use them?**
    _(Hint: think about tables that will be created in the future.)_
@@ -295,7 +295,7 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Default privileges assign the grants in advanced for future tables so that role does not need to rerun any more grants.
 
 4. **What is the difference between `pg_dump` and `pg_dumpall`?**
    _(Consider: what does each one back up?)_
