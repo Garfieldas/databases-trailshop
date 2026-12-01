@@ -117,8 +117,8 @@ DROP TABLE products; (FAIL)
 
 > [!NOTE]
 > **_Your Answer_**
->
-> _(Write your answer here.)_
+> 
+> It worked as expected according to an assigment.
 
 ---
 
@@ -209,7 +209,7 @@ def search_products(search_term):
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> In first example we just pass value that could be anything into a query, but in the second one we cancate the strings so that it's embeded only as the text.
 
 ---
 
