@@ -302,15 +302,15 @@ Answer each question in your own words. Refer back to the lecture material when 
 
 > [!NOTE]
 > **_Your Answer_**
+> pg_dumpall creates a backup of only all objects and roles, why pg_dump backups all.
 >
-> _(Write your answer here.)_
 
 5. **Explain how SQL injection works in 2–3 sentences.**
 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> SQL injection occurs ,when unverified user input inserted into SQL query. Basically it works this way that attacker can inject malicious query ,that will be executed to your application.
 
 6. **Why are parameterized queries the primary defense against SQL injection?**
    _(What fundamental problem do they solve?)_
@@ -318,7 +318,7 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Because user input is being sent separately from SQL query.
 
 7. **Name four types of NoSQL databases and give one use case for each.**
    _(Document, key-value, column-family, graph — what is each good at?)_
@@ -326,7 +326,10 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> MongoDb(Document databases store data as documents) - Rapid prototyping where the schema is evolving
+> Redis(Key-Value Stores) - For caching
+> Cassandra(Column-Family Stores) - Time-series data (sensor readings, metrics, logs)
+> Neo4j(Graph Databases) - Recommendation engines
 
 8. **What is the CAP theorem?**
    _(Briefly explain the three properties and the trade-off.)_
@@ -334,7 +337,7 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> That a distributed system gurantees at least two of 3 properties. Consistency, availability, Partition Tolerance
 
 9. **What is JSONB and how does it differ from JSON in PostgreSQL?**
    _(Think about storage, indexing, and performance.)_
@@ -342,17 +345,15 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> JSON is a data format and JSONB is a json data field in postgresql that allows to store json data in tables
 
 10. **When would you choose a document database over a relational database?**
-    _(Give at least two concrete scenarios.)_
 
 ---
 
 > [!NOTE]
 > **_Your Answer_**
->
-> _(Write your answer here.)_
+> NOSQL databases are best used for prototyping enviroments or then developers do not have particulary good SQL knowladge. While SQL is best in most cases and it is great as default option, because it has much more maturity and structure
 
 ## Security Exercise — Spot and Fix the Vulnerabilities (Optional)
 
