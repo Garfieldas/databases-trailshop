@@ -778,9 +778,9 @@ Good work — these are skills you will use in every database project going forw
 
 **Required**
 
-- [ ] Roles created and privileges tested (Tasks 1–2)
-- [ ] Theory review questions answered
-- [ ] Final project package completed — see [FinalProject.md](FinalProject.md)
+- [X] Roles created and privileges tested (Tasks 1–2)
+- [X] Theory review questions answered
+- [] Final project package completed — see [FinalProject.md](FinalProject.md)
 
 **Recommended practice**
 
