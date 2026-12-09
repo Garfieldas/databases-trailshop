@@ -59,7 +59,8 @@ GRANT SELECT, INSERT, UPDATE ON customers TO ts_app;
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Principle of least privilege: each role gets only what it needs. ts_app has no DELETE because orders and customers are business history. The app should change a status (for example cancelled) instead of deleting rows, and a bug or SQL injection in the app cannot wipe a table.
+> ts_warehouse only needs to change stock levels. The column-level grant UPDATE (stock_quantity) means warehouse staff cannot change prices, names or descriptions of products.
 
 ---
 
@@ -117,8 +118,12 @@ DROP TABLE products; (FAIL)
 
 > [!NOTE]
 > **_Your Answer_**
+> 
+> Every result matched my expectations:
 >
-> _(Write your answer here.)_
+> - ts_analyst: SELECT succeeded. The INSERT and UPDATE failed with ERROR: permission denied for table products.
+> - ts_warehouse: SELECT on orders and UPDATE ... SET stock_quantity succeeded. UPDATE ... SET price failed with ERROR: permission denied for table products (no column grant). DELETE failed with ERROR: permission denied for table products.
+> - ts_app: INSERT into customers and UPDATE of the price succeeded. SELECT on payments failed with ERROR: permission denied for table payments. DROP TABLE failed with ERROR: must be owner of table products.
 
 ---
 
@@ -280,14 +285,14 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Postgres interally handles everyting as roles and the main difference between these 2 accounts is that they both create roles but CREATE user also assigns login permission to that role.
 
 2. **What does `GRANT USAGE ON SCHEMA` do, and why is it needed before granting table-level privileges?**
 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> GRANT USAGE ON SCHEMA lets a role access (look up) objects inside the schema. A schema works like a folder: without USAGE the role cannot reach any table in it, even if it has SELECT on that table. So USAGE is needed first, and table privileges are then granted on top of it.
 
 3. **What are default privileges and when would you use them?**
    _(Hint: think about tables that will be created in the future.)_
@@ -295,22 +300,22 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Default privileges assign the grants in advanced for future tables so that role does not need to rerun any more grants.
 
 4. **What is the difference between `pg_dump` and `pg_dumpall`?**
    _(Consider: what does each one back up?)_
 
 > [!NOTE]
 > **_Your Answer_**
+> pg_dump backs up one database, and it can use custom/compressed formats that allow selective restore. pg_dumpall backs up every database in the cluster plus global objects such as roles and tablespaces, and it only writes plain SQL.
 >
-> _(Write your answer here.)_
 
 5. **Explain how SQL injection works in 2–3 sentences.**
 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> SQL injection occurs ,when unverified user input inserted into SQL query. Basically it works this way that attacker can inject malicious query ,that will be executed to your application.
 
 6. **Why are parameterized queries the primary defense against SQL injection?**
    _(What fundamental problem do they solve?)_
@@ -318,7 +323,7 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Because user input is being sent separately from SQL query.
 
 7. **Name four types of NoSQL databases and give one use case for each.**
    _(Document, key-value, column-family, graph — what is each good at?)_
@@ -326,7 +331,10 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> MongoDb(Document databases store data as documents) - Rapid prototyping where the schema is evolving
+> Redis(Key-Value Stores) - For caching
+> Cassandra(Column-Family Stores) - Time-series data (sensor readings, metrics, logs)
+> Neo4j(Graph Databases) - Recommendation engines
 
 8. **What is the CAP theorem?**
    _(Briefly explain the three properties and the trade-off.)_
@@ -334,7 +342,13 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> A distributed system can guarantee at most two of three properties at the same time:
+>
+> - Consistency: every read sees the latest write.
+> - Availability: every request gets a response.
+> - Partition tolerance: the system keeps working when the network between nodes breaks.
+>
+> Network partitions always happen in practice, so the real trade-off is between consistency and availability during a partition.
 
 9. **What is JSONB and how does it differ from JSON in PostgreSQL?**
    _(Think about storage, indexing, and performance.)_
@@ -342,17 +356,15 @@ Answer each question in your own words. Refer back to the lecture material when 
 > [!NOTE]
 > **_Your Answer_**
 >
-> _(Write your answer here.)_
+> Both are PostgreSQL column types for JSON data. JSON stores the exact input text and parses it again on every query, so it keeps whitespace, key order and duplicate keys. JSONB stores a parsed binary form: inserts are slightly slower, but queries are much faster, it supports operators like @> and ?, and it can be indexed with GIN. Duplicate keys and key order are not kept. JSONB is the usual choice.
 
 10. **When would you choose a document database over a relational database?**
-    _(Give at least two concrete scenarios.)_
 
 ---
 
 > [!NOTE]
 > **_Your Answer_**
->
-> _(Write your answer here.)_
+> I would choose a document database when the data is naturally a self-contained document that is read as a whole, such as a product page with reviews or a CMS article. It is also a good fit when the structure changes often or differs between records, and when very large scale needs easy horizontal scaling. For data with many relationships and strict integrity needs, like orders and payments, a relational database is the better default.
 
 ## Security Exercise — Spot and Fix the Vulnerabilities (Optional)
 
@@ -777,9 +789,9 @@ Good work — these are skills you will use in every database project going forw
 
 **Required**
 
-- [ ] Roles created and privileges tested (Tasks 1–2)
-- [ ] Theory review questions answered
-- [ ] Final project package completed — see [FinalProject.md](FinalProject.md)
+- [X] Roles created and privileges tested (Tasks 1–2)
+- [X] Theory review questions answered
+- [X] Final project package completed — see [FinalProject.md](FinalProject.md)
 
 **Recommended practice**
 
