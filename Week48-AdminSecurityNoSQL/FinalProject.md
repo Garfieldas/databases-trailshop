@@ -106,9 +106,9 @@ Write 300–500 words in your own words, answering:
 
 ## Submission Checklist
 
-- [ ] `trailshop_final.sql` rebuilds the database in dependency order, with sample data, at least 2 views, at least 3 indexes, at least 2 roles, and 1 transaction
-- [ ] At least one new table added (primary key, constraints, foreign key, `ON DELETE` justification, at least 5 rows, and a short purpose comment)
-- [ ] ER diagram submitted, including the new table or tables
-- [ ] `trailshop_queries.sql` submitted, with at least 10 commented queries and at least one query that uses a table you added
-- [ ] `reflection.md` submitted (300–500 words, every prompt answered)
-- [ ] All files placed in `Week48-AdminSecurityNoSQL/`
+- [X] `trailshop_final.sql` rebuilds the database in dependency order, with sample data, at least 2 views, at least 3 indexes, at least 2 roles, and 1 transaction
+- [X] At least one new table added (primary key, constraints, foreign key, `ON DELETE` justification, at least 5 rows, and a short purpose comment)
+- [X] ER diagram submitted, including the new table or tables
+- [X] `trailshop_queries.sql` submitted, with at least 10 commented queries and at least one query that uses a table you added
+- [X] `reflection.md` submitted (300–500 words, every prompt answered)
+- [X] All files placed in `Week48-AdminSecurityNoSQL/`
